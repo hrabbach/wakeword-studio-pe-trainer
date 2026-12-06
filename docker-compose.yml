@@ -6,9 +6,7 @@ services:
     # Not exposed on the host: Home Assistant connects to voice-support-proxy instead.
 
   voice-support-proxy:
-    build: .
-    # Once published to GHCR, you can swap `build: .` for:
-    # image: ghcr.io/hrabbach/wakeword-studio-pe-trainer:latest
+    image: ghcr.io/hrabbach/wakeword-studio-pe-trainer:latest
     restart: unless-stopped
     depends_on:
       voice-support:
