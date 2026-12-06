@@ -14,7 +14,7 @@ services:
     ports:
       - "10900:10900"
     volumes:
-      - ./config.yaml:/config/config.yaml:ro
+      - ./config:/config:ro
     environment:
       UPSTREAM_URL: http://voice-support:10900
       PROXY_CONFIG: /config/config.yaml

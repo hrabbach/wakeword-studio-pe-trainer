@@ -31,7 +31,8 @@ Because the proxy is completely decoupled from `app-voice-support`, you can pull
 
    ```sh
    cp .env.example .env
-   cp config.example.yaml config.yaml
+   mkdir -p config
+   cp config.example.yaml config/config.yaml
    ```
 
 2. Get your **Trainer / Device key** from WakeWordStudio in Home Assistant:
@@ -56,13 +57,13 @@ Because the proxy is completely decoupled from `app-voice-support`, you can pull
 
 ## Configuration & Hot-Reload
 
-Editing `config.yaml` does **not** require rebuilding or restarting the proxy container—changes are automatically picked up on the next `GET /info` or `WS /run` connection. (If a syntax error is saved, the proxy logs an error and keeps using the previous valid configuration.)
+Editing `config/config.yaml` does **not** require rebuilding or restarting the proxy container—changes are automatically picked up on the next `GET /info` or `WS /run` connection. (Because `./config` is mounted as a directory, hot-reload works even with editors that write atomically by replacing the file's inode. If a syntax error is saved, the proxy logs an error and keeps using the previous valid configuration.)
 
 ### Device Mapping (Voice PE & ESPHome Satellites)
 
 Home Assistant sends `satellite_id` as an entity ID (for example `assist_satellite.kitchen_pe_assist_satellite`), while WakeWordStudio identifies devices by their **ESPHome node name** (e.g. `kitchen_pe`, with hyphens converted to underscores).
 
-By default, the proxy strips `assist_satellite.` from the front and `_assist_satellite` from the end and converts `-` / `.` to `_`. If a satellite's entity ID does not match its ESPHome node name—or if you want to assign it to WakeWordStudio slot `"2"`—add an explicit override under `devices:` in `config.yaml`:
+By default, the proxy strips `assist_satellite.` from the front and `_assist_satellite` from the end and converts `-` / `.` to `_`. If a satellite's entity ID does not match its ESPHome node name—or if you want to assign it to WakeWordStudio slot `"2"`—add an explicit override under `devices:` in `config/config.yaml`:
 
 ```yaml
 devices:
@@ -78,7 +79,7 @@ Also ensure the device (or matching model name) is assigned to the corresponding
 
 Home Assistant only asks an ESPHome satellite to stream wake-word pre-roll audio when **every active wake word on that satellite is listed in Voice Support's `GET /info` response**.
 
-Out of the box, `app-voice-support` verifies `okay_nabu`, `hey_jarvis`, and `hey_mycroft`. When you want to capture clips for a custom wake word without rebuilding the proxy image, add it to `extra_wake_words` in `config.yaml` (or set `EXTRA_WAKE_WORDS="hey lumi"` in `.env`):
+Out of the box, `app-voice-support` verifies `okay_nabu`, `hey_jarvis`, and `hey_mycroft`. When you want to capture clips for a custom wake word without rebuilding the proxy image, add it to `extra_wake_words` in `config/config.yaml` (or set `EXTRA_WAKE_WORDS="hey lumi"` in `.env`):
 
 ```yaml
 extra_wake_words:

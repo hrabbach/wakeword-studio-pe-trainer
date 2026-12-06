@@ -4,6 +4,7 @@
 tests/
 .env
 config.yaml
+config/config.yaml
 *.pyc
 __pycache__/
 .pytest_cache/
