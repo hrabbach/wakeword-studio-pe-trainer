@@ -8,7 +8,7 @@ services:
   voice-support-proxy:
     build: .
     # Once published to GHCR, you can swap `build: .` for:
-    # image: ghcr.io/<github-user>/wakeword-studio-pe-trainer:latest
+    # image: ghcr.io/hrabbach/wakeword-studio-pe-trainer:latest
     restart: unless-stopped
     depends_on:
       voice-support:
