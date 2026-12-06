@@ -1,0 +1,74 @@
+# Voice Support Proxy configuration
+# Changes to this file are hot-reloaded automatically on /info and /run requests
+# (no container rebuild or restart required).
+
+proxy:
+  upstream_url: http://voice-support:10900
+  listen_host: 0.0.0.0
+  listen_port: 10900
+  # Optional custom name returned by GET /info (leave unset to pass upstream name through)
+  # name: Voice Support Proxy
+  # Enable mDNS only if running with host networking
+  enable_mdns: false
+  log_level: INFO
+
+wakeword_studio:
+  # Can also be set via WAKEWORD_STUDIO_URL and WAKEWORD_STUDIO_KEY env vars in .env
+  # url: http://homeassistant.local:8123
+  # key: your-trainer-key
+  timeout_seconds: 10
+  ping_on_startup: true
+  dry_run: false
+  # Optional directory inside the container to also dump captured .wav + .json pairs
+  # save_local_dir: /data/clips
+
+capture:
+  enabled: true
+  # Capture confirmed wake words as kind="wake"
+  accepted: true
+  # Capture Voice Support rejections (prefix / last / confusable) as kind="mistake"
+  rejected: true
+  # Multi-satellite arbitration: another satellite answered the same wake word (not a mistake)
+  answered_elsewhere: false
+  # Multi-satellite arbitration: a much clearer satellite rejected it
+  refused_elsewhere: false
+  # Optional extra audio (ms) to include after wake_word_audio_ms
+  post_roll_ms: 0
+  # Ignore clips shorter than this (ms)
+  min_clip_ms: 200
+  # Maximum pre-roll+post-roll audio buffered per run (ms)
+  max_capture_ms: 5000
+
+device_resolution:
+  # Automatic conversion from HA satellite_id (e.g. assist_satellite.kitchen_pe_assist_satellite)
+  # to WakeWordStudio's ESPHome node name (e.g. kitchen_pe).
+  strip_prefix: assist_satellite.
+  strip_suffix: _assist_satellite
+  default_slot: "1"
+  fallback_device: unknown_satellite
+
+# Explicit per-satellite overrides when automatic stripping doesn't match the ESPHome node name
+# or when using slot 2 on a satellite:
+devices:
+  # assist_satellite.home_assistant_voice_09a1b2_assist_satellite: home_assistant_voice_09a1b2
+  # assist_satellite.living_room_voice:
+  #   device: living_room_pe
+  #   slot: "2"
+
+# Extra wake words to advertise in GET /info alongside upstream's built-in wake words.
+# Useful when testing custom wake words so Home Assistant instructs Voice PE satellites
+# to stream wake-word pre-roll audio. Note: upstream won't reject unknown phrases unless
+# it also has a model for them.
+extra_wake_words: []
+  # - id: hey_lumi
+  #   phrase: hey lumi
+  #   model: hey_lumi
+
+# Optional wake words to hide from GET /info (normalized id or phrase)
+exclude_wake_words: []
+
+# Optional mapping from normalized wake word phrase -> WakeWordStudio model/word id
+wake_word_models: {}
+  # okay_nabu: okay_nabu
+  # hey_jarvis: hey_jarvis
+  # hey_mycroft: hey_mycroft

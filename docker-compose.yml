@@ -1,0 +1,25 @@
+services:
+  voice-support:
+    image: ghcr.io/ohf-voice/app-voice-support-standalone:latest
+    command: ["--no-mdns"]
+    restart: unless-stopped
+    # Not exposed on the host: Home Assistant connects to voice-support-proxy instead.
+
+  voice-support-proxy:
+    build: .
+    # Once published to GHCR, you can swap `build: .` for:
+    # image: ghcr.io/<github-user>/wakeword-studio-pe-trainer:latest
+    restart: unless-stopped
+    depends_on:
+      voice-support:
+        condition: service_healthy
+    ports:
+      - "10900:10900"
+    volumes:
+      - ./config.yaml:/config/config.yaml:ro
+    environment:
+      UPSTREAM_URL: http://voice-support:10900
+      PROXY_CONFIG: /config/config.yaml
+      WAKEWORD_STUDIO_URL: ${WAKEWORD_STUDIO_URL:-}
+      WAKEWORD_STUDIO_KEY: ${WAKEWORD_STUDIO_KEY:-}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}

@@ -1,0 +1,11 @@
+.git/
+.github/
+.venv/
+tests/
+.env
+config.yaml
+*.pyc
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+local_clips/

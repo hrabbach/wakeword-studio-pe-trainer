@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.ruff_cache/
+.env
+config.yaml
+dist/
+build/
+*.egg-info/
+local_clips/
