@@ -61,7 +61,7 @@ This stack runs both `app-voice-support-standalone` and `voice-support-proxy` on
 
 1. **Start the Docker Compose stack first** on your Docker host so `voice-support-proxy` is already listening on port `10900`.
 2. In Home Assistant, enable **Next-gen voice** under **Settings → System → Labs**.
-3. **Disable/remove the auto-installed app:** As soon as the **Voice Support** app appears under **Settings → Apps** (or **Add-ons**), stop and disable/uninstall it—ideally before the integration auto-configures itself. *(If the integration already auto-configured against the local app, simply delete that **Voice Support** integration entry.)*
+3. **Disable/remove the auto-installed app right away:** As soon as the **Voice Support** app appears under **Settings → Apps** (or **Add-ons**), stop and disable/uninstall it *before* the integration finishes auto-configuring itself—the Supervisor-managed integration entry cannot be deleted once created. *(If it does auto-configure in time, turn **Next-gen voice** off in Labs to clear it and try again.)*
 4. **Add the integration manually:** Go to **Settings → Devices & services → Add integration → Voice Support** (or **Voice**) and enter your Docker host's IP/hostname and port `10900`.
 
 ## Configuration & Hot-Reload
