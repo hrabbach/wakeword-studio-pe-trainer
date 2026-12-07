@@ -53,7 +53,16 @@ Because the proxy is completely decoupled from `app-voice-support`, you can pull
 4. Point Home Assistant at the proxy:
    - Enable **Next-gen voice** in Home Assistant Labs if you haven't already.
    - In **Settings → Devices & services → Add integration → Voice Support** (or **Voice**), enter the Docker host's IP/hostname and port `10900`.
-   - *(Note: If you previously ran the built-in Supervisor Voice Support add-on, stop/remove it so Home Assistant uses your external proxy instead.)*
+   - *(Running Home Assistant OS? See [Using this with Home Assistant OS (HAOS)](#using-this-with-home-assistant-os-haos) below—HAOS automatically tries to install its own local Voice Support app when you enable the Labs feature.)*
+
+### Using this with Home Assistant OS (HAOS)
+
+This stack runs both `app-voice-support-standalone` and `voice-support-proxy` on a separate Docker host—not on the Home Assistant device itself. On Home Assistant OS (HAOS), enabling **Next-gen voice** normally causes the Supervisor to automatically install and configure a local Voice Support app. To point HAOS at your Docker proxy instead:
+
+1. **Start the Docker Compose stack first** on your Docker host so `voice-support-proxy` is already listening on port `10900`.
+2. In Home Assistant, enable **Next-gen voice** under **Settings → System → Labs**.
+3. **Disable/remove the auto-installed app:** As soon as the **Voice Support** app appears under **Settings → Apps** (or **Add-ons**), stop and disable/uninstall it—ideally before the integration auto-configures itself. *(If the integration already auto-configured against the local app, simply delete that **Voice Support** integration entry.)*
+4. **Add the integration manually:** Go to **Settings → Devices & services → Add integration → Voice Support** (or **Voice**) and enter your Docker host's IP/hostname and port `10900`.
 
 ## Configuration & Hot-Reload
 
